@@ -8,11 +8,110 @@
   --color-orange: #ff9100;
 }
 
-:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: #000; color: #fff; }
-button, input, select { font: inherit; }
-::selection { background: rgba(255,60,0,.35); }
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
-@keyframes scan { 0%,100% { transform: translateY(-60px); opacity:.2 } 50% { transform: translateY(60px); opacity:.8 } }
-.scan-line { animation: scan 2.8s ease-in-out infinite; }
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #000;
+  color: #fff;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(255, 60, 0, .35);
+}
+
+@keyframes scan {
+
+  0%,
+  100% {
+    transform: translateY(-60px);
+    opacity: .2
+  }
+
+  50% {
+    transform: translateY(60px);
+    opacity: .8
+  }
+}
+
+.scan-line {
+  animation: scan 2.8s ease-in-out infinite;
+}
+
+@layer utilities {
+
+  /* Lava Container Blur Layer */
+  .lava-container {
+    filter: blur(80px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+
+  /* Keyframes for Organic Lava Movement */
+  @keyframes lava-flow-1 {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    50% {
+      transform: translate(100px, -50px) scale(1.25);
+    }
+
+    100% {
+      transform: translate(-60px, 80px) scale(0.85);
+    }
+  }
+
+  @keyframes lava-flow-2 {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    50% {
+      transform: translate(-110px, -70px) scale(1.2);
+    }
+
+    100% {
+      transform: translate(70px, -30px) scale(0.9);
+    }
+  }
+
+  @keyframes lava-flow-3 {
+    0% {
+      transform: translate(0px, 0px) scale(0.85);
+    }
+
+    50% {
+      transform: translate(-60px, 60px) scale(1.35);
+    }
+
+    100% {
+      transform: translate(80px, -60px) scale(0.95);
+    }
+  }
+
+  .animate-lava-1 {
+    animation: lava-flow-1 14s ease-in-out infinite alternate;
+  }
+
+  .animate-lava-2 {
+    animation: lava-flow-2 18s ease-in-out infinite alternate;
+  }
+
+  .animate-lava-3 {
+    animation: lava-flow-3 12s ease-in-out infinite alternate;
+  }
+}

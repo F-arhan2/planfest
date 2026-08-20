@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 const links = [
   ["/", "Home"],
   ["/events", "Events"],
-  ["#", "Host"],
+  ["/host", "Host"],
   ["/about", "About us"],
   ["/pricing", "Pricing"],
 ] as const;
@@ -27,9 +27,8 @@ export default function Header() {
               ) : (
                 <Link
                   to={href}
-                  className={`border-b-2 pb-1 text-sm font-medium transition ${
-                    location.pathname === href ? "border-[#ff3c00] text-white" : "border-transparent text-[#8b949e] hover:text-white"
-                  }`}
+                  className={`border-b-2 pb-1 text-sm font-medium transition ${location.pathname === href ? "border-[#ff3c00] text-white" : "border-transparent text-[#8b949e] hover:text-white"
+                    }`}
                 >
                   {label}
                 </Link>
